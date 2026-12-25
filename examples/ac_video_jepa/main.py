@@ -58,7 +58,7 @@ def run(
         fname: Path to the YAML config file.
         cfg: Pre-loaded config object (optional, overrides config file).
         folder: Experiment folder path (optional, auto-generated if not provided).
-        **overrides: Config overrides in dot notation (e.g., model.henc=64).
+        **overrides: Config overrides in dot notation (CLI: --model.henc=64).
     """
     if cfg is None:
         cfg = load_config(fname, overrides if overrides else None)
