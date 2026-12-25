@@ -9,7 +9,7 @@ Usage:
     python -m examples.image_jepa.main --fname examples/image_jepa/cfgs/default.yaml
 
     # With config + overrides:
-    python -m examples.image_jepa.main --fname examples/image_jepa/cfgs/default.yaml optim.epochs=50
+    python -m examples.image_jepa.main --fname examples/image_jepa/cfgs/default.yaml --optim.epochs=50
 """
 
 import os
@@ -345,7 +345,7 @@ def run(
         fname: Path to YAML config file
         cfg: Pre-loaded config object (optional, overrides config file)
         folder: Experiment folder path (optional, auto-generated if not provided)
-        **overrides: Config overrides in dot notation (e.g., optim.epochs=50)
+        **overrides: Config overrides in dot notation (CLI: --optim.epochs=50).
     """
     # Load config
     if cfg is None:

@@ -37,12 +37,12 @@ python -m examples.video_jepa.main \
    --fname examples/video_jepa/cfgs/default.yaml
 ```
 
-You can override any config parameter using dot notation:
+Pass each override as a separate `--section.key=value` flag:
 ```bash
 python -m examples.video_jepa.main \
    --fname examples/video_jepa/cfgs/default.yaml \
-   model.steps=2 \
-   data.batch_size=128
+   --model.steps=2 \
+   --data.batch_size=128
 ```
 
 This will train all components and decoders and visualize results in wandb.

@@ -40,18 +40,20 @@ python -m examples.image_jepa.main --fname examples/image_jepa/cfgs/sigreg.yaml
 python -m examples.image_jepa.main --fname examples/image_jepa/cfgs/transformers.yaml
 ```
 
-For ViT-Base, add `model.type=vit_b` override:
+For ViT-Base, pass `--model.type=vit_b`:
 
 ```bash
-python -m examples.image_jepa.main --fname examples/image_jepa/cfgs/transformers.yaml model.type=vit_b
+python -m examples.image_jepa.main --fname examples/image_jepa/cfgs/transformers.yaml --model.type=vit_b
 ```
 
 #### Custom Overrides
 
-You can override any config parameter using dot notation:
+Pass each override as a separate `--section.key=value` flag. Without the leading
+`--`, Fire treats the override as a positional argument.
 
 ```bash
-python -m examples.image_jepa.main --fname examples/image_jepa/cfgs/default.yaml optim.epochs=50 data.batch_size=128
+python -m examples.image_jepa.main --fname examples/image_jepa/cfgs/default.yaml \
+  --optim.epochs=50 --data.batch_size=128
 ```
 
 ## Results

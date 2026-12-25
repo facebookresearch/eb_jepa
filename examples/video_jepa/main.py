@@ -59,7 +59,7 @@ def run(
         fname: Path to YAML config file
         cfg: Pre-loaded config object (optional, overrides config file)
         folder: Experiment folder path (optional, auto-generated if not provided)
-        **overrides: Config overrides in dot notation (e.g., model.lr=0.001)
+        **overrides: Config overrides in dot notation (CLI: --model.steps=2).
     """
     # Load config
     if cfg is None:
