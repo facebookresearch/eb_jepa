@@ -12,10 +12,12 @@ Usage patterns:
 - unroll(autoregressive, compute_loss=False): Planning/MPC (formerly unrolln())
 """
 
+import pytest
 import torch
 import torch.nn as nn
 
 from eb_jepa.architectures import (
+    DetHead,
     ImpalaEncoder,
     InverseDynamicsModel,
     Projector,
@@ -24,8 +26,10 @@ from eb_jepa.architectures import (
     RNNPredictor,
     StateOnlyPredictor,
 )
-from eb_jepa.jepa import JEPA
+from eb_jepa.image_decoder import ImageDecoder
+from eb_jepa.jepa import JEPA, JEPAProbe
 from eb_jepa.losses import SquareLossSeq, VC_IDM_Sim_Regularizer, VCLoss
+from examples.video_jepa.eval import visualize_videos
 
 
 # ============================================================================
@@ -55,6 +59,22 @@ def create_video_jepa_model(device="cpu"):
     jepa = JEPA(encoder, encoder, predictor, regularizer, ploss).to(device)
 
     return jepa, dstc
+
+
+@pytest.mark.parametrize("num_samples, expected", [(16, 2), (2, 2), (1, 1)])
+@torch.inference_mode()
+def test_visualize_videos_respects_batch_and_sample_limits(num_samples, expected):
+    """A short final validation batch can have fewer videos than requested."""
+    jepa, dstc = create_video_jepa_model()
+    jepa.eval()
+    decoder = JEPAProbe(jepa, ImageDecoder(dstc, 1), nn.MSELoss()).eval()
+    detector = JEPAProbe(jepa, DetHead(dstc, 32, 1), nn.BCELoss()).eval()
+    batch = {"video": torch.rand(2, 1, 4, 64, 64)}
+
+    videos = visualize_videos(batch, jepa, decoder, detector, num_samples)
+
+    assert len(videos) == expected
+    assert all(video.shape == (3, 3, 300, 100) for video in videos)
 
 
 def create_ac_video_jepa_model(device="cpu", img_size=65):
