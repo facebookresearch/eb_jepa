@@ -41,7 +41,7 @@ def visualize_videos(
 ):
     """Create visualization videos for wandb logging.
 
-    Returns a list of videos, each with 3 vertically stacked rows:
+    Returns up to num_samples videos from the batch, each with 3 stacked rows:
     1. Ground truth video
     2. Predicted rollout reconstruction
     3. Digit detection overlay
@@ -99,7 +99,7 @@ def visualize_videos(
     labels = ["Ground truth", "Predicted rollout", "Digit detections"]
 
     viz_videos = []
-    for b in range(num_samples):
+    for b in range(min(num_samples, x.shape[0])):
         videos = [row[b] for row in rows]
         videos = [scale_and_convert_to_uint8(video) for video in videos]
         videos = [
